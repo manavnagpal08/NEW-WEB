@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Order Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    <div class="container">
+        <header>
+            <h1>Track Your Order</h1>
+            <p>Enter your order ID below to get real-time updates</p>
+        </header>
+
+        <div class="search-box">
+            <input type="text" id="orderIdInput" placeholder="Enter Order ID (e.g. 12345)">
+            <button id="trackBtn">Track Order</button>
+        </div>
+
+        <div id="loader" class="loader hidden"></div>
+
+        <div id="resultCard" class="result-card hidden">
+            <div class="status-header">
+                <h2 id="statusTitle">Delivered</h2>
+                <span id="carrierBadge" class="badge">FedEx</span>
+            </div>
+            
+            <p id="statusMessage" class="status-message">Your order has been successfully delivered. We hope you enjoy your purchase!</p>
+            
+            <div class="details-grid">
+                <div class="detail-item">
+                    <span class="label">Order ID</span>
+                    <span id="detailOrderId" class="value">12345</span>
+                </div>
+                <div class="detail-item">
+                    <span class="label">Tracking Number</span>
+                    <span id="detailTracking" class="value">TRK0000000</span>
+                </div>
+                <div class="detail-item">
+                    <span class="label">Est. Delivery</span>
+                    <span id="detailDate" class="value">2026-06-10</span>
+                </div>
+                <div class="detail-item">
+                    <span class="label">Last Updated</span>
+                    <span id="detailUpdated" class="value">Now</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="errorCard" class="error-card hidden">
+            <p id="errorMessage">Error getting order status.</p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
