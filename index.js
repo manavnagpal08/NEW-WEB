@@ -96,8 +96,10 @@ app.get("/api/order-status", (req, res) => {
   });
 });
 
+const path = require("path");
+
 // --- Static UI ---
-app.use(express.static("public"));
+app.use(express.static(path.join(__dirname, "public")));
 
 // --- Health check ---
 app.get("/api/health", (req, res) => {
