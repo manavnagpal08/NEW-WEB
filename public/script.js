@@ -76,4 +76,49 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
     });
+
+    const recentOrdersList = document.getElementById('recentOrdersList');
+
+    const fetchRecentOrders = async () => {
+        try {
+            const response = await fetch('/api/orders');
+            const data = await response.json();
+            
+            if (data.orders && data.orders.length > 0) {
+                recentOrdersList.innerHTML = '';
+                data.orders.forEach(order => {
+                    const row = document.createElement('div');
+                    row.className = 'order-row';
+                    
+                    let statusColor = '#60a5fa'; // Blue
+                    if (order.status === 'Cancelled') statusColor = '#ef4444';
+                    else if (order.status === 'Processing') statusColor = '#fbbf24';
+                    else if (order.status === 'Delivered') statusColor = '#34d399';
+
+                    row.innerHTML = `
+                        <div class="order-row-info">
+                            <span class="order-row-id">#${order.orderId}</span>
+                            <span class="order-row-date">Est. ${order.estimatedDelivery}</span>
+                        </div>
+                        <span class="order-row-status" style="color: ${statusColor}">${order.status}</span>
+                    `;
+
+                    row.addEventListener('click', () => {
+                        orderIdInput.value = order.orderId;
+                        fetchOrder(order.orderId);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
+
+                    recentOrdersList.appendChild(row);
+                });
+            } else {
+                recentOrdersList.innerHTML = '<p style="color: var(--text-muted); font-size: 0.875rem;">No recent orders found.</p>';
+            }
+        } catch (error) {
+            recentOrdersList.innerHTML = '<p style="color: #fca5a5; font-size: 0.875rem;">Failed to load recent orders.</p>';
+        }
+    };
+
+    // Load recent orders on startup
+    fetchRecentOrders();
 });

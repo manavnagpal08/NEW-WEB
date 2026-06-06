@@ -96,6 +96,13 @@ app.get("/api/order-status", (req, res) => {
   });
 });
 
+// --- GET /api/orders ---
+app.get("/api/orders", (req, res) => {
+  const sampleIds = ["1001", "54321", "99999", "A1B2C", "ORD-77", "98765", "XYZ-123", "45678"];
+  const orders = sampleIds.map(id => getMockOrder(id));
+  res.status(200).json({ orders });
+});
+
 const path = require("path");
 
 // --- Static UI ---
